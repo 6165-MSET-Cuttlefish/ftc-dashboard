@@ -1892,6 +1892,18 @@ public class FtcDashboard implements OpModeManagerImpl.Notifications {
         } else {
             return activeOpMode.with(
                     o -> {
+                        // the event loop is still starting and has not initialized an op mode
+                        if (o.opMode == null) {
+                            return new RobotStatus(
+                                    core.enabled,
+                                    false,
+                                    "",
+                                    RobotStatus.OpModeStatus.STOPPED,
+                                    "",
+                                    "",
+                                    -1.0);
+                        }
+
                         double batteryVoltage = -1.0;
                         if (o.opMode.hardwareMap != null) {
                             for (LynxModule m : o.opMode.hardwareMap.getAll(LynxModule.class)) {
