@@ -187,7 +187,15 @@ const ConfigView = ({
           <BaseViewIconButton
             title="Save Changes"
             onClick={() => {
-              const configDiff = validAndModified(configRoot);
+              const nonHardwareRoot: CustomVarState = {
+                __type: 'custom',
+                __value: Object.fromEntries(
+                  Object.entries(rootValue).filter(
+                    ([key]) => key !== HARDWARE_CATEGORY,
+                  ),
+                ),
+              };
+              const configDiff = validAndModified(nonHardwareRoot);
               if (configDiff != null) {
                 dispatch({
                   type: 'SAVE_CONFIG',
